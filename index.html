@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorfbeck Rüti | Ihre Genossenschaftsbäckerei</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wheat: #F7EDD8;
+    --wheat-dark: #EDD9B0;
+    --rye: #2E1A0E;
+    --rye-mid: #6B3D1E;
+    --rye-light: #A0622C;
+    --forest: #3D5E3A;
+    --forest-light: #6B9E67;
+    --sage: #C8D9C0;
+    --text: #1E1208;
+    --text-light: #7A5C40;
+    --white: #FEFAF4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--white); color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(254,250,244,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--rye);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--rye);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .logo-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px; color: var(--rye); font-weight: 700;
+  }
+  .logo-text span { color: var(--forest); }
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--rye-mid);
+    font-size: 14px; font-weight: 600; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+  .nav-btn {
+    background: var(--rye); color: var(--wheat) !important;
+    padding: 10px 24px;
+  }
+  .nav-btn:hover { background: var(--forest); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 74px;
+  }
+  .hero-left {
+    background: var(--rye);
+    padding: 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(107,61,30,0.3);
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(61,94,58,0.15);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--forest); color: var(--sage);
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; padding: 8px 18px; margin-bottom: 32px;
+    width: fit-content; position: relative; z-index: 1;
+  }
+  .hero-badge::before { content: '✦'; font-size: 8px; }
+  .hero h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(44px, 5vw, 68px);
+    color: var(--wheat); line-height: 1.1; margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+  .hero h1 em { color: var(--forest-light); font-style: italic; }
+  .hero-desc {
+    font-size: 18px; color: rgba(247,237,216,0.75);
+    line-height: 1.7; font-weight: 300;
+    max-width: 440px; margin-bottom: 48px;
+    position: relative; z-index: 1;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .btn-primary {
+    background: var(--forest-light); color: var(--rye);
+    padding: 15px 32px; text-decoration: none;
+    font-weight: 700; font-size: 14px; letter-spacing: 1px;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--wheat); }
+  .btn-secondary {
+    border: 2px solid rgba(247,237,216,0.3); color: var(--wheat);
+    padding: 13px 32px; text-decoration: none;
+    font-weight: 600; font-size: 14px;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--forest-light); color: var(--forest-light); }
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--rye) 0%, transparent 30%);
+  }
+  .hero-stat-bar {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(46,26,14,0.85); backdrop-filter: blur(10px);
+    display: flex; z-index: 1;
+  }
+  .hero-stat {
+    flex: 1; padding: 24px 32px;
+    border-right: 1px solid rgba(247,237,216,0.1);
+    text-align: center;
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 28px; color: var(--wheat-dark); font-weight: 700;
+  }
+  .hero-stat-label {
+    font-size: 11px; color: rgba(247,237,216,0.5);
+    letter-spacing: 1px; text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* SECTION */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--forest); font-weight: 700; margin-bottom: 14px; display: block;
+  }
+  .section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(32px, 4vw, 50px);
+    color: var(--rye); line-height: 1.15; margin-bottom: 18px;
+  }
+  .section-title em { color: var(--forest); font-style: italic; }
+  .section-sub {
+    font-size: 17px; color: var(--text-light);
+    line-height: 1.75; font-weight: 300;
+  }
+
+  /* STORY */
+  .story {
+    background: var(--wheat);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .story-content {}
+  .story-text { font-size: 17px; color: var(--text-light); line-height: 1.8; font-weight: 300; }
+  .story-text + .story-text { margin-top: 16px; }
+  .story-visual {
+    position: relative;
+  }
+  .story-img-main {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover;
+  }
+  .story-img-overlay {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 55%; aspect-ratio: 1;
+    object-fit: cover;
+    border: 6px solid var(--wheat);
+  }
+  .story-quote {
+    margin-top: 40px; padding: 28px 32px;
+    background: var(--rye); position: relative;
+  }
+  .story-quote::before {
+    content: '"';
+    font-family: 'Libre Baskerville', serif;
+    font-size: 80px; color: var(--forest-light);
+    line-height: 0; position: absolute; top: 40px; left: 24px;
+    opacity: 0.5;
+  }
+  .story-quote p {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px; color: var(--wheat);
+    line-height: 1.6; font-style: italic;
+    padding-left: 40px;
+  }
+  .story-quote cite {
+    display: block; margin-top: 16px;
+    font-size: 13px; color: var(--forest-light);
+    letter-spacing: 1px; text-transform: uppercase;
+    font-style: normal; padding-left: 40px;
+  }
+
+  /* PRODUCTS */
+  .products { background: var(--white); }
+  .products-header { margin-bottom: 60px; }
+  .products-scroll {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--wheat);
+    overflow: hidden; cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .product-card:hover { transform: translateY(-6px); }
+  .product-card img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .product-card:hover img { transform: scale(1.05); }
+  .product-info { padding: 20px 24px 24px; }
+  .product-cat {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--forest); font-weight: 700; margin-bottom: 6px;
+  }
+  .product-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 19px; color: var(--rye); margin-bottom: 8px;
+  }
+  .product-desc { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+
+  /* HOURS BLOCK */
+  .hours-block {
+    background: var(--rye);
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; padding: 0;
+  }
+  .hours-main { padding: 80px 60px; }
+  .hours-main .section-title { color: var(--wheat); }
+  .hours-grid { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+  .hour-row {
+    display: flex; justify-content: space-between;
+    padding: 18px 0; border-bottom: 1px solid rgba(247,237,216,0.08);
+  }
+  .hour-row:last-child { border: none; }
+  .hour-day { color: rgba(247,237,216,0.6); font-size: 15px; }
+  .hour-time { color: var(--wheat-dark); font-weight: 700; font-size: 15px; }
+  .hour-closed { color: rgba(247,237,216,0.25); font-style: italic; font-size: 14px; }
+  .hours-side {
+    background: var(--forest);
+    padding: 80px 50px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .address-block { margin-top: 0; }
+  .address-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px 0; border-bottom: 1px solid rgba(200,217,192,0.15);
+  }
+  .address-item:last-child { border: none; }
+  .address-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .address-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--sage); opacity: 0.6; margin-bottom: 4px; font-weight: 700;
+  }
+  .address-value { color: var(--sage); font-size: 15px; line-height: 1.5; }
+
+  /* GENOSSENSCHAFT */
+  .geno {
+    background: var(--wheat);
+  }
+  .geno-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .geno-steps { display: flex; flex-direction: column; gap: 0; margin-top: 40px; }
+  .geno-step {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 28px 0; border-bottom: 1px solid rgba(107,61,30,0.12);
+    position: relative;
+  }
+  .geno-step:last-child { border: none; }
+  .step-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 42px; color: var(--wheat-dark);
+    font-weight: 700; line-height: 1;
+    min-width: 56px;
+  }
+  .step-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px; color: var(--rye); margin-bottom: 6px;
+  }
+  .step-desc { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+  .geno-cta {
+    background: var(--rye); padding: 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    text-align: center;
+  }
+  .geno-cta h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 30px; color: var(--wheat);
+    margin-bottom: 16px;
+  }
+  .geno-cta p { color: rgba(247,237,216,0.65); font-size: 15px; line-height: 1.7; margin-bottom: 36px; }
+  .geno-price {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 52px; color: var(--forest-light);
+    margin-bottom: 8px;
+  }
+  .geno-price-label {
+    font-size: 12px; color: rgba(247,237,216,0.4);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 36px;
+  }
+  .btn-geno {
+    background: var(--forest-light); color: var(--rye);
+    padding: 16px 40px; text-decoration: none;
+    font-weight: 700; font-size: 14px; letter-spacing: 1px;
+    display: inline-block; transition: all 0.3s;
+  }
+  .btn-geno:hover { background: var(--wheat); }
+
+  /* FOOTER */
+  footer {
+    background: var(--text); padding: 60px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+  }
+  .footer-brand {}
+  .footer-brand-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px; color: var(--wheat); margin-bottom: 12px;
+  }
+  .footer-brand-desc {
+    font-size: 14px; color: rgba(247,237,216,0.4);
+    line-height: 1.7; max-width: 300px;
+  }
+  .footer-col-title {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--forest-light); font-weight: 700; margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    color: rgba(247,237,216,0.4); text-decoration: none;
+    font-size: 14px; transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--wheat); }
+  .footer-bottom {
+    background: var(--rye); padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 12px; color: rgba(247,237,216,0.3); }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a {
+    font-size: 12px; color: rgba(247,237,216,0.3);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-legal a:hover { color: var(--wheat); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 300px; }
+    .hero-left { padding: 60px 24px; }
+    section { padding: 60px 24px; }
+    .story, .geno-inner, .hours-block { grid-template-columns: 1fr; }
+    .story-img-overlay { display: none; }
+    .hours-main, .hours-side, .geno-cta { padding: 50px 24px; }
+    .products-scroll { grid-template-columns: 1fr 1fr; }
+    footer { grid-template-columns: 1fr; padding: 40px 24px; }
+    .footer-bottom { flex-direction: column; gap: 12px; padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">🌾</div>
+    <div class="logo-text">Dorfbeck <span>Rüti</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#geschichte">Geschichte</a></li>
+    <li><a href="#sortiment">Sortiment</a></li>
+    <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+    <li><a href="#genossenschaft">Mitglied werden</a></li>
+    <li><a href="#genossenschaft" class="nav-btn">Mitglied werden</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Genossenschaft Dorfbeck Rüti</div>
+    <h1>Endlich<br>wieder <em>zurück</em> —<br>kleiner, aber<br>noch feiner.</h1>
+    <p class="hero-desc">Ihre authentische Dorfbäckerei im Herzen von Rüti bei Büren. Frisches Brot, echtes Handwerk, echte Gemeinschaft.</p>
+    <div class="hero-actions">
+      <a href="#sortiment" class="btn-primary">Unser Angebot</a>
+      <a href="#genossenschaft" class="btn-secondary">Genossenschafter werden</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=1200&q=80" alt="Frisches Brot">
+    <div class="hero-stat-bar">
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Handwerk</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">lokal</div>
+        <div class="hero-stat-label">Verwurzelt</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">täglich</div>
+        <div class="hero-stat-label">Frisch gebacken</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="geschichte">
+  <div class="story-content">
+    <span class="section-label">Unsere Geschichte</span>
+    <h2 class="section-title">Eine Bäckerei,<br>die dem Dorf<br><em>gehört</em></h2>
+    <p class="story-text">Der Dorfbeck Rüti ist mehr als eine Bäckerei — er ist ein Stück Dorfidentität. Nach einer Pause haben engagierte Einwohner zusammen die Initiative ergriffen und die Bäckerei als Genossenschaft neu belebt.</p>
+    <p class="story-text">Heute backen wir täglich frisches Brot für Rüti und die Umgebung — mit den gleichen traditionellen Rezepten, mit echter Handwerkskunst und mit dem Herz am rechten Fleck.</p>
+    <div class="story-quote">
+      <p>Unser Ziel ist einfach: dass Sie jeden Morgen frisches, gutes Brot kaufen können — direkt im Dorf, von Menschen die Sie kennen.</p>
+      <cite>— Das Team vom Dorfbeck Rüti</cite>
+    </div>
+  </div>
+  <div class="story-visual">
+    <img class="story-img-main" src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&q=80" alt="Backstube">
+    <img class="story-img-overlay" src="https://images.unsplash.com/photo-1574085733277-851d9d856a3a?w=400&q=80" alt="Brot">
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="sortiment">
+  <div class="products-header">
+    <span class="section-label">Frisch aus der Backstube</span>
+    <h2 class="section-title">Unser tägliches <em>Sortiment</em></h2>
+    <p class="section-sub">Di – Sa von 05:45 bis 12:30 Uhr — alles frisch gebacken.</p>
+  </div>
+  <div class="products-scroll">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1449733849188-e8231ddcc6af?w=600&q=80" alt="Brot">
+      <div class="product-info">
+        <div class="product-cat">Bäckerei</div>
+        <div class="product-name">Hausgemachte Brote</div>
+        <div class="product-desc">Klassische Rezepte, täglich frisch — Weiss, Ruchbrot, Vollkorn.</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Gipfeli">
+      <div class="product-info">
+        <div class="product-cat">Frühstück</div>
+        <div class="product-name">Gipfeli & Kleingebäck</div>
+        <div class="product-desc">Buttergipfeli, Brötli, Weggli — der perfekte Morgen.</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80" alt="Patisserie">
+      <div class="product-info">
+        <div class="product-cat">Patisserie</div>
+        <div class="product-name">Süsse Verführungen</div>
+        <div class="product-desc">Kuchen, Torten und saisonale Spezialitäten.</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Sandwiches">
+      <div class="product-info">
+        <div class="product-cat">Snacks</div>
+        <div class="product-name">Sandwiches & Snacks</div>
+        <div class="product-desc">Frische, herzhafte Kleinigkeiten für unterwegs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<div class="hours-block" id="oeffnungszeiten">
+  <div class="hours-main">
+    <span class="section-label" style="color:rgba(200,217,192,0.7)">Wann wir für Sie da sind</span>
+    <h2 class="section-title" style="color:var(--wheat)">Öffnungs<em style="color:var(--forest-light)">zeiten</em></h2>
+    <div class="hours-grid">
+      <div class="hour-row">
+        <span class="hour-day">Montag</span>
+        <span class="hour-closed">Geschlossen</span>
+      </div>
+      <div class="hour-row">
+        <span class="hour-day">Dienstag – Samstag</span>
+        <span class="hour-time">05:45 – 12:30 Uhr</span>
+      </div>
+      <div class="hour-row">
+        <span class="hour-day">Sonntag</span>
+        <span class="hour-closed">Geschlossen</span>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding:20px; border-left:3px solid var(--forest-light); color:rgba(247,237,216,0.5); font-size:14px; line-height:1.6">
+      Für Sonderwünsche, Bestellungen oder weitere Informationen stehen wir Ihnen gerne per Telefon zur Verfügung.
+    </div>
+  </div>
+  <div class="hours-side">
+    <span class="section-label" style="color:var(--sage); opacity:0.7">Finden Sie uns</span>
+    <div class="address-block">
+      <div class="address-item">
+        <div class="address-icon">📍</div>
+        <div>
+          <div class="address-label">Adresse</div>
+          <div class="address-value">Mühlegasse 1<br>3295 Rüti bei Büren</div>
+        </div>
+      </div>
+      <div class="address-item">
+        <div class="address-icon">📞</div>
+        <div>
+          <div class="address-label">Telefon</div>
+          <div class="address-value">032 351 11 53</div>
+        </div>
+      </div>
+      <div class="address-item">
+        <div class="address-icon">✉️</div>
+        <div>
+          <div class="address-label">E-Mail</div>
+          <div class="address-value">info@dorfbeckrueti.ch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GENOSSENSCHAFT -->
+<section class="geno" id="genossenschaft">
+  <div class="geno-inner">
+    <div>
+      <span class="section-label">Werden Sie Teil von uns</span>
+      <h2 class="section-title">Mitglied der<br><em>Genossenschaft</em><br>werden</h2>
+      <p class="section-sub">Als Genossenschafter:in sind Sie nicht bloss Kunde — Sie sind Mitbesitzer:in Ihrer Dorfbäckerei. Gemeinsam sichern wir die Zukunft des lokalen Handwerks.</p>
+      <div class="geno-steps">
+        <div class="geno-step">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Formular ausfüllen</div>
+            <div class="step-desc">Einfaches Beitrittsformular online oder direkt in der Bäckerei ausfüllen.</div>
+          </div>
+        </div>
+        <div class="geno-step">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Anteilsschein kaufen</div>
+            <div class="step-desc">Mindestens einen Anteilsschein à CHF 100.– erwerben — mehr ist möglich.</div>
+          </div>
+        </div>
+        <div class="geno-step">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Teil der Gemeinschaft sein</div>
+            <div class="step-desc">Sie erhalten Ihren persönlichen Genossenschaftsschein und sind dabei.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="geno-cta">
+      <h3>Dabei sein für</h3>
+      <div class="geno-price">CHF 100</div>
+      <div class="geno-price-label">pro Anteilsschein</div>
+      <p>Sichern Sie die Zukunft Ihrer Dorfbäckerei und werden Sie Teil einer echten Gemeinschaft.</p>
+      <a href="mailto:info@dorfbeckrueti.ch?subject=Mitgliedschaft Genossenschaft" class="btn-geno">Jetzt Mitglied werden</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-brand-name">🌾 Dorfbeck Rüti</div>
+    <p class="footer-brand-desc">Ihre Genossenschaftsbäckerei im Herzen von Rüti bei Büren. Frisches Brot, echtes Handwerk, echte Gemeinschaft — dienstags bis samstags ab 05:45 Uhr.</p>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Navigation</div>
+    <ul>
+      <li><a href="#geschichte">Unsere Geschichte</a></li>
+      <li><a href="#sortiment">Sortiment</a></li>
+      <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+      <li><a href="#genossenschaft">Mitglied werden</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Kontakt</div>
+    <ul>
+      <li><a href="#">Mühlegasse 1, Rüti b. Büren</a></li>
+      <li><a href="tel:0323511153">032 351 11 53</a></li>
+      <li><a href="mailto:info@dorfbeckrueti.ch">info@dorfbeckrueti.ch</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <div class="footer-copy">© 2025 Genossenschaft Dorfbeck Rüti · Mühlegasse 1, 3295 Rüti bei Büren</div>
+  <div class="footer-legal">
+    <a href="#">Datenschutz</a>
+    <a href="#">Impressum</a>
+  </div>
+</div>
+
+</body>
+</html>
